@@ -1,0 +1,21 @@
+# The public copy at https://black-hole.pilotlab.cloud. The host's Traefik finds it through these labels and adds HTTPS.
+# Update: docker compose up -d --build    Take down: docker compose down
+name: infall
+services:
+  web:
+    build:
+      context: .
+      args:
+        SITE_URL: https://black-hole.pilotlab.cloud
+    image: infall-web
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/var/cache/nginx, /var/run, /tmp]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    labels:
+      traefik.enable: 'true'
+      traefik.http.routers.infall.rule: Host(`black-hole.pilotlab.cloud`)
+      traefik.http.routers.infall.entrypoints: websecure
+      traefik.http.routers.infall.tls.certresolver: letsencrypt
+      traefik.http.services.infall.loadbalancer.server.port: '80'

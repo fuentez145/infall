@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><title>Camera poses</title>
+<style>*{margin:0}body{background:#222;display:flex;flex-wrap:wrap;gap:6px;font:600 15px sans-serif;color:#fff}figure{position:relative}figcaption{position:absolute;left:6px;top:4px;text-shadow:0 0 4px #000,0 0 4px #000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { fullscreen, hole } from '../lib/hole-shader.js';
+const { w, h, poses } = JSON.parse(new URLSearchParams(location.search).get('p'));
+const renderer = new THREE.WebGLRenderer({ preserveDrawingBuffer: true });
+renderer.setSize(w, h, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const U = { uRes: { value: new THREE.Vector2(w, h) }, uCam: { value: new THREE.Vector3() }, uView: { value: new THREE.Vector4() }, uLook: { value: new THREE.Vector2() }, uUnit: { value: 1 }, uTime: { value: 0 }, uDisk: { value: 1 }, uBeam: { value: 0.8 }, uShift: { value: 0 }, uBend: { value: 1 }, uSky: { value: 1 }, uGas: { value: new THREE.Vector3() }, uRay: { value: new THREE.Vector3() } };
+const mat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: fullscreen, fragmentShader: hole.replace(/gl_FragColor = (.*);\s*}$/, 'gl_FragColor = $1;\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'), depthTest: false });
+const scene = new THREE.Scene(); scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+for (const p of poses) {
+  U.uCam.value.set(p.d, p.e, p.a ?? 0); U.uView.value.set(p.x ?? 0, p.y ?? 0, p.roll ?? 0, p.z ?? 2.05); U.uLook.value.set(p.lx ?? 0, p.ly ?? 0);
+  U.uUnit.value = h > w ? w * 1.3 : h; U.uTime.value = p.t ?? 0; U.uDisk.value = p.k ?? 1; U.uSky.value = p.s ?? 1;
+  renderer.render(scene, cam);
+  const f = document.createElement('figure'), c = document.createElement('canvas'), t = document.createElement('figcaption');
+  c.width = w; c.height = h; c.getContext('2d').drawImage(renderer.domElement, 0, 0);
+  t.textContent = p.n; f.append(c, t); document.body.append(f);
+}
+window.__ready = true;
+</script>

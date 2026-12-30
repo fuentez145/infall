@@ -1,0 +1,29 @@
+{
+  "name": "blackhole-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A scroll-driven fall into a black hole",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 4330",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1 -p 4330",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource/syncopate": "^6.0.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
+    "typescript": "^5.9.3"
+  }
+}
