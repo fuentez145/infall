@@ -24,7 +24,7 @@ const wide: Pose[] = [
   pose({ d: 1.5, e: 0.3, a: 3.95, look: SIDE, x: -0.12, roll: 0.35, zoom: 1.0, glow: 0.6, right: 0.6 }),
   pose({ d: 1.1, e: 0.3, a: 4.2, look: BACK, x: 0.84, zoom: 1.0, left: 0.93 }),
   pose({ d: 1.0001, e: 0.3, a: 4.5, look: BACK }),
-  pose({ d: 60, e: 0.25, a: 2 * Math.PI + 0.4, x: 0.5, y: 0.24, roll: -0.3, zoom: 2.3 }),
+  pose({ d: 32, e: 0.11, a: 2 * Math.PI + 0.4, x: 0.44, y: 0.2, roll: -0.26, zoom: 2.55 }),
 ];
 /** Phones: the hole sits in the top half and the copy below it. */
 const tall: Pose[] = [
@@ -38,7 +38,7 @@ const tall: Pose[] = [
   pose({ d: 1.5, e: 0.3, a: 3.95, look: SIDE, y: 0.3, roll: -1.42, zoom: 0.8, glow: 0.6, bottom: 0.85 }),
   pose({ d: 1.1, e: 0.3, a: 4.2, look: BACK, y: 0.66, zoom: 0.9, bottom: 0.96 }),
   pose({ d: 1.0001, e: 0.3, a: 4.5, look: BACK, y: 0.4 }),
-  pose({ d: 60, e: 0.25, a: 2 * Math.PI + 0.4, x: 0.12, y: 0.46, roll: -0.42, zoom: 1.9, bottom: 0.6 }),
+  pose({ d: 32, e: 0.11, a: 2 * Math.PI + 0.4, y: 0.48, roll: -0.3, zoom: 1.8, bottom: 0.6 }),
 ];
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
@@ -148,7 +148,7 @@ export function createHole(canvas: HTMLCanvasElement, onDistance: (radii: number
     const high = path === tall ? 1 : 0.95;
     const sink = k === HORIZON ? mix(mix(high, 0.35, hold), 1, e) : next === HORIZON ? mix(1, high, e) : 1;
     now_.d = 1 + (now_.d - 1) * sink;
-    // Crossing: the sky closes to a point and goes out. Leaving: start close to the hole while it is dark, then pull back until it is small.
+    // Crossing: the sky closes to a point and goes out. Leaving: start close to the hole while it is dark, then pull back until the disk is one long line.
     let fade = 1;
     if (k === HORIZON) fade = 1 - smooth((f - 0.6) / 0.3);
     if (k === INSIDE) {

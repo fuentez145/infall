@@ -63,7 +63,7 @@ export default function Home() {
             <div className="copy">
               <h2><Headline>You got out.</Headline> <span className="line"><Headline>Nothing that crosses the horizon does.</Headline></span></h2>
               <Yours />
-              <p className="sr">Picture: the black hole again, now small and far away among the stars.</p>
+              <p className="sr">Picture: the black hole again from farther away, its disk a long, thin line of light with a glowing halo around the black.</p>
               <div className="actions">
                 <a className="button" href="#main">Fall again</a>
                 <a className="link" href="#real">What is real here</a>
