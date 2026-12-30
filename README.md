@@ -66,3 +66,7 @@ node scripts/check.mjs
 - Update it with `docker compose up -d --build`. It is separate from the local preview, so changes stay private until then.
 - Take it down with `docker compose down`.
 - Search engines are blocked. To allow them, remove the `robots` line in `app/layout.tsx` and the `X-Robots-Tag` line in `docker/nginx.conf`.
+
+## License
+
+[MIT](LICENSE)
