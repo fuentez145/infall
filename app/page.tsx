@@ -61,7 +61,7 @@ export default function Home() {
         <section className="stop end" data-stop="end">
           <div className="pin">
             <div className="copy">
-              <h2><Headline>You got out.</Headline> <span className="line"><Headline>Nothing that crosses the horizon does.</Headline></span></h2>
+              <h2><Headline>Only the page lets you out.</Headline> <span className="line"><Headline>Nothing that crosses a real horizon comes back.</Headline></span></h2>
               <Yours />
               <p className="sr">Picture: the black hole again from farther away, its disk a long, thin line of light with a glowing halo around the black.</p>
               <div className="actions">

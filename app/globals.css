@@ -123,7 +123,7 @@ circle.known { fill: rgb(194 79 196 / .14); }
 
 .end .copy { width: min(700px, 48vw); }
 .end h2 { font-size: clamp(38px, 4.4vw, 68px); }
-.end h2 .line { display: block; }
+.end h2 .line { display: block; margin-top: .55em; font-size: .52em; letter-spacing: -.02em; line-height: 1.2; color: var(--body); }
 .end .copy > p { font-size: 1.16em; color: var(--ink); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 26px; }
 .link { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; text-underline-offset: 5px; }
@@ -201,7 +201,8 @@ circle.known { fill: rgb(194 79 196 / .14); }
 @media (min-width: 820px) and (max-width: 1099px) and (min-aspect-ratio: 1/1) { .inside .copy { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 32px; } .row { padding-inline: 14px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .stop, .hero, .inside { height: 100svh; }
+  /* Nothing is scrubbed here, so each section is just as tall as its content, and the long picker cannot run into the ending. */
+  .stop, .hero, .inside, .end { height: auto; }
   .anchor, .inside .anchor { top: 0; }
   .button, .row, .run button { transition: none; }
   /* Copy scrolls under the header here instead of fading first, so the header needs a solid back. */

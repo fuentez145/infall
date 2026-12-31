@@ -197,6 +197,16 @@ for (const [label, o] of [['desktop', {}], ['tablet', { width: 768, height: 1024
   await browser.close();
 }
 {
+  // Every section must hold its own content, or one runs into the next. Reduced motion has its own heights, so check both.
+  const spills = [];
+  for (const reduced of [false, true]) for (const [width, height] of [[1280, 720], [768, 1024], [390, 844], [320, 640], [844, 390]]) {
+    const { browser, page } = await open({ width, height, phone: width < 900, reduced });
+    spills.push(...(await page.evaluate(() => [...document.querySelectorAll('[data-stop]')].filter((s) => s.querySelector('.copy').offsetHeight > s.offsetHeight || s.querySelector('.pin').offsetHeight > s.offsetHeight + 1).map((s) => s.dataset.stop))).map((id) => `${id} at ${width}x${height}${reduced ? ' reduced' : ''}`));
+    await browser.close();
+  }
+  check('no section runs into the next', spills.length === 0, spills.join('; '));
+}
+{
   const { browser, page, errors } = await open({ args: ['--disable-gpu', '--disable-software-rasterizer', '--disable-3d-apis'] });
   const s = await page.evaluate(() => ({ gl: document.documentElement.dataset.gl, still: getComputedStyle(document.querySelector('.stage')).backgroundImage.includes('hole.webp') }));
   check('no WebGL: still image and working page', s.gl === 'off' && s.still && !errors.length, JSON.stringify({ ...s, errors }));
